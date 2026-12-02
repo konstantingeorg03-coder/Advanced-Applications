@@ -2,7 +2,7 @@ export function addCarData(car){
     return fetch('http://localhost:3030/data/cars', 
         {
             method: 'POST',
-            headers: {'Content-Type': 'application.json', 'X-Authorization': sessionStorage.getItem('accessToken')},
+            headers: {'Content-Type': 'application/json', 'X-Authorization': sessionStorage.getItem('accessToken')},
             body: JSON.stringify(car)
         }
     ).then((response) => {
