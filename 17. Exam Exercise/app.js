@@ -9,6 +9,8 @@ import { registerData } from "./data/registerData.js";
 import { registerTemplate } from "./views/registerView.js";
 import { ourCarsData } from "./data/ourCarsData.js";
 import { ourCarsTemplate } from "./views/ourCarsView.js";
+import { addCarData } from "./data/addCarData.js";
+import { addCarTemplate } from "./views/addCarView.js";
 
 function showHome(){
     renderToMain(homeTemplate());
@@ -92,11 +94,40 @@ function showOurCars(){
     });
 }
 
+function showAddCar(){
+    renderToMain(addCarTemplate(toAddCar))
+}
 
+function toAddCar(event){
+    event.preventDefault();
+
+    const data = new FormData(event.target);
+    const model = data.get('model');
+    const imageUrl = data.get('imageUrl');
+    const price = data.get('price');
+    const weight = data.get('weight');
+    const speed = data.get('speed');
+    const about = data.get('about');
+
+    if(model === '' || imageUrl === '' || price === '' || weight === '' || speed === '' || about === ''){
+        alert('Error => Empty Input!');
+
+        return;
+    }
+
+    const car = { model, imageUrl, price, weight, speed, about };
+
+    addCarData(car).then(() => {
+        page.redirect('/cars');
+    }).catch((err) => {
+        alert(err.message);
+    })
+}
 
 const logoutBtn = document.getElementById('logoutBtn');
 logoutBtn.addEventListener('click', onLogout);
 
+page('/addcar', showAddCar);
 page('/cars', showOurCars);
 page('/register', showRegister);
 page('/login', showLogin);
