@@ -1,6 +1,6 @@
 import {html} from '/node_modules/lit-html/lit-html.js'
 
-export function detailsTemplate(car, isOwner){
+export function detailsTemplate(car, isOwner, onDelete){
     return html`
      <section id="details">
           <div id="details-wrapper">
@@ -16,7 +16,7 @@ export function detailsTemplate(car, isOwner){
               ${isOwner ? html`
                 <div id="action-buttons">
                 <a href="/edit/${car._id}" id="edit-btn">Edit</a>
-                <a href="javascript:void(0)" id="delete-btn">Delete</a>
+                <a href="javascript:void(0)" id="delete-btn" @click=${onDelete}>Delete</a>
               </div>` : ''}
               </div>
             </div>

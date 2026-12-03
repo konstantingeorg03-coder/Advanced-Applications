@@ -15,6 +15,7 @@ import { detailsData } from "./data/detailsData.js";
 import { detailsTemplate } from "./views/detailsView.js";
 import { editData } from "./data/editData.js";
 import { editTemplate } from "./views/editCarView.js";
+import { deleteData } from "./data/deleteData.js";
 
 function showHome(){
     renderToMain(homeTemplate());
@@ -133,7 +134,7 @@ function showDetails(ctx){
 
     detailsData(id).then((car) => {
         const isOwner = sessionStorage.getItem('userId') === car._ownerId;
-        renderToMain(detailsTemplate(car, isOwner));
+        renderToMain(detailsTemplate(car, isOwner, () => onDelete(id)));
     })
 }
 
@@ -171,9 +172,22 @@ function onEdit(event, id){
     })
 }
 
+function onDelete(id){
+    if(!confirm('Are you sure?')){
+        return;
+    }
+
+    deleteData(id).then(() => {
+        page.redirect('/cars');
+    }).catch((err) => {
+        alert(err.message);
+    })
+}
+
+
+
 const logoutBtn = document.getElementById('logoutBtn');
 logoutBtn.addEventListener('click', onLogout);
-
 
 page('/edit/:id', showEdit)
 page('/details/:id', showDetails);
