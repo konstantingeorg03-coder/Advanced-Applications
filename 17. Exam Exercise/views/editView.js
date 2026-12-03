@@ -2,11 +2,11 @@ import {html} from '/node_modules/lit-html/lit-html.js'
 
 export function editTemplate(car, onEdit){
     return html`
-     <section id="edit">
+    <section id="edit">
           <div class="form form-auto">
             <h2>Edit Your Car</h2>
-            <form class="edit-form" @submit="${onEdit}">
-              <input type="text" name="model" id="model" placeholder="Model" .value="${car.model}" />
+            <form class="edit-form" @submit=${onEdit}>
+              <input type="text" name="model" id="model" placeholder="Model" .value=${car.model}/>
               <input
                 type="text"
                 name="imageUrl"
@@ -39,9 +39,9 @@ export function editTemplate(car, onEdit){
                 id="about"
                 name="about"
                 placeholder="More About The Car"
+                .value=${car.about}
                 rows="10"
                 cols="50"
-                .value=${car.about}
               ></textarea>
               <button type="submit">Edit</button>
             </form>
