@@ -11,6 +11,8 @@ import { ourCarsData } from "./data/ourCarsData.js";
 import { ourCarsTemplate } from "./views/ourCarsView.js";
 import { addCarData } from "./data/addCarData.js";
 import { addCarTemplate } from "./views/addCarView.js";
+import { detailsData } from "./data/detailsData.js";
+import { detailsTemplate } from "./views/detailsView.js";
 
 function showHome(){
     renderToMain(homeTemplate());
@@ -124,9 +126,19 @@ function toAddCar(event){
     })
 }
 
+function showDetails(ctx){
+    const id = ctx.params.id;
+
+    detailsData(id).then((car) => {
+        const isOwner = sessionStorage.getItem('userId') === car._ownerId;
+        renderToMain(detailsTemplate(car, isOwner));
+    })
+}
+
 const logoutBtn = document.getElementById('logoutBtn');
 logoutBtn.addEventListener('click', onLogout);
 
+page('/details/:id', showDetails);
 page('/addcar', showAddCar);
 page('/cars', showOurCars);
 page('/register', showRegister);

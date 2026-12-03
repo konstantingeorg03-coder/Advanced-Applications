@@ -16,7 +16,7 @@ export function detailsTemplate(car, isOwner){
               ${isOwner ? html`
                 <div id="action-buttons">
                 <a href="/edit/${car._id}" id="edit-btn">Edit</a>
-                <a href="javasript:void(0" id="delete-btn">Delete</a>
+                <a href="javascript:void(0)" id="delete-btn">Delete</a>
               </div>` : ''}
               </div>
             </div>
