@@ -5,15 +5,14 @@ export function editTemplate(car, onEdit){
     <section id="edit">
           <div class="form form-auto">
             <h2>Edit Your Car</h2>
-            <form class="edit-form" @submit=${onEdit}>
-              <input type="text" name="model" id="model" placeholder="Model" .value=${car.model} />
+            <form class="edit-form" @submit="${onEdit}">
+              <input type="text" name="model" id="model" placeholder="Model" .value=${car.model}/>
               <input
                 type="text"
                 name="imageUrl"
                 id="car-image"
                 placeholder="Your Car Image URL"
-                .value=${car.imageUrl}
-              />
+                .value=${car.imageUrl} />
               <input
                 type="text"
                 name="price"
