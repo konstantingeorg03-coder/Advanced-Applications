@@ -6,7 +6,7 @@ export function editTemplate(car, onEdit){
           <div class="form form-auto">
             <h2>Edit Your Car</h2>
             <form class="edit-form" @submit="${onEdit}">
-              <input type="text" name="model" id="model" placeholder="Model" .value=${car.model}/>
+              <input type="text" name="model" id="model" placeholder="Model" .value=${car.model} />
               <input
                 type="text"
                 name="imageUrl"
