@@ -13,8 +13,7 @@ import { addCarData } from "./data/addCarData.js";
 import { addCarTemplate } from "./views/addCarView.js";
 import { detailsData } from "./data/detailsData.js";
 import { detailsTemplate } from "./views/detailsView.js";
-import { editData } from "./data/editData.js";
-import { editTemplate } from "./views/editView.js";
+
 
 function showHome(){
     renderToMain(homeTemplate());
@@ -137,43 +136,9 @@ function showDetails(ctx){
     })
 }
 
-function showEdit(ctx){
-    const id = ctx.params.id;
-
-    detailsData(id).then((car) => {
-        renderToMain(editTemplate(car, (event) => {onEdit(event, id)}))``;
-    })
-}
-
-function onEdit(event, id){
-    event.preventDefault();
-
-    const data = new FormData(event.target);
-    const model = data.get('model');
-    const imageUrl = data.get('imageUrl');
-    const price = data.get('price');
-    const weight = data.get('weight');
-    const speed = data.get('speed');
-    const about = data.get('about');
-
-    if(model === '' || imageUrl === '' || price === '' || weight === '' || speed === '' || about === ''){
-        alert('Empty Input!');
-
-        return;
-    }
-
-    const car = {model, imageUrl, price, weight, speed, about};
-
-    editData(id, car).then(() => {
-        page.redirect(`/details/${id}`);
-    })
-
-}
-
 const logoutBtn = document.getElementById('logoutBtn');
 logoutBtn.addEventListener('click', onLogout);
 
-page('/edit/:id', showEdit);
 page('/details/:id', showDetails);
 page('/addcar', showAddCar);
 page('/cars', showOurCars);
