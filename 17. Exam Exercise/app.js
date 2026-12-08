@@ -16,7 +16,8 @@ import { detailsTemplate } from "./views/detailsView.js";
 import { editData } from "./data/editData.js";
 import { editTemplate } from "./views/editView.js";
 import { deleteData } from "./data/deleteData.js";
-
+import { searchData } from "./data/searchData.js";
+import { searchTemplate } from "./views/searchView.js";
 
 function showHome(){
     renderToMain(homeTemplate());
@@ -185,9 +186,25 @@ function onDelete(id){
     })
 }
 
+function showSearch(){
+    renderToMain(searchTemplate(undefined, onSearch))
+}
+
+function onSearch(event){
+    event.preventDefault();
+
+    const data = new FormData(event.target);
+    const input = data.get('search');
+
+    searchData(input).then((cars) => {
+        renderToMain(searchTemplate(cars, onSearch));
+    })
+}
+
 const logoutBtn = document.getElementById('logoutBtn');
 logoutBtn.addEventListener('click', onLogout);
 
+page('/search', showSearch);
 page('/edit/:id', showEdit);
 page('/details/:id', showDetails);
 page('/addcar', showAddCar);
